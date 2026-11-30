@@ -1,0 +1,8 @@
+# Compiled binaries
+CRX2RNX
+RNX2CRX
+crx2rnx
+rnx2crx
+*.o
+*.exe
+build/
