@@ -535,7 +535,7 @@ void read_clock(char *p_clock,int shift_clk){
     p_dot = p_clock + 2;
     if(*p_dot != '.')error_exit(7,p_clock);
 
-    strncpy(p_dot,p_dot+1,C1*shift_clk);  /**** shift digits because of too  ****/
+    memmove(p_dot,p_dot+1,C1*shift_clk);  /**** shift digits because of too  ****/
     *(p_dot+shift_clk) = '.';             /**** many digits for fractional part ****/
     sscanf(p_clock,"%ld.%ld",&clk1.u[0],&clk1.l[0]);
     if(*p_clock == '-' || *(p_clock+1) == '-') clk1.l[0] = -clk1.l[0];
