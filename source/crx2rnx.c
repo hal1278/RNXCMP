@@ -107,8 +107,8 @@
 
 /*** define macros ***/
 /* #define CHOP_CR(q,p) p = strchr(q,'\n'); *p = '\0'; */
-#define CHOP_CR(q,p) p = strchr(q,'\n'); if(p != NULL){if( *(p-1) == '\r' && p>q )p--;*p = '\0';}
-#define CHOP_BLANK(q,p) p = strchr(q,'\0');while(*--p == ' ' && p>q);*++p = '\0'
+#define CHOP_CR(q,p) do { p = strchr(q,'\n'); if(p != NULL){if( p>q && *(p-1) == '\r' )p--;*p = '\0';} } while (0)
+#define CHOP_BLANK(q,p) do { p = strchr(q,'\0');while(p>q && *(p-1) == ' ')p--;*p = '\0'; } while (0)
 
 /* define global constants */
 #define PROGNAME "CRX2RNX"
@@ -860,8 +860,7 @@ int  read_chk_line(char *line){
             return 1;
         }
     }
-    if( *(p-1) == '\n' )p--;
-    if( *(p-1) == '\r' )p--;   /*** check DOS CR/LF ***/
+    if( p > line && *(p-1) == '\r' )p--;   /*** check DOS CR/LF ***/
     *p = '\0';
     return 0;
 }
