@@ -434,8 +434,9 @@ int  get_next_epoch(char *p_line){
         exit_status = EXIT_WARNING;
         return 0;
     }
-    if( *(p-1) == '\r' ){*(--p)='\0';};                   /*** remove DOS CR/LF ***/
-    while(*--p == ' ' && p>p_line){};*++p = '\0';         /*** chop blank ***/
+    if( p > p_line && *(p-1) == '\r' ) p--;               /*** remove DOS CR/LF ***/
+    while( p > p_line && *(p-1) == ' ' ) p--;
+    *p = '\0';                                            /*** chop blank ***/
 
     if (rinex_version == 2) {
         if( strlen(p_line)<29   || *p_line != ' '
@@ -898,8 +899,9 @@ int  read_chk_line(char *line){
             return 1;
         }
     }
-    if( *(p-1) == '\r' )p--;   /*** check DOS CR/LF ***/
-    while(*--p == ' ' && p>line){}; *++p = '\0';   /** Chop blank **/
+    if( p > line && *(p-1) == '\r' ) p--;   /*** check DOS CR/LF ***/
+    while( p > line && *(p-1) == ' ' ) p--;
+    *p = '\0';   /** Chop blank **/
     return 0;
 }
 /*---------------------------------------------------------------------*/
