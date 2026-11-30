@@ -184,7 +184,7 @@ int main(int argc, char *argv[]){
        /* (at the current epoch). -1 is set for the new satellites   */
 
     // pico-second part of the epoch (optional; RINEX>=4.02)
-    char oldpsec[6], newpsec[6], buf_psec[6];  // 6=LEN_PSEC+1
+    char oldpsec[6] = "", newpsec[6] = "", buf_psec[6] = "";  // 6=LEN_PSEC+1
 
     parse_args(argc,argv);
     for(i=0;i<UCHAR_MAX;i++) ntype_gnss[i] = -1;  /** -1 unless GNSS type is defined **/

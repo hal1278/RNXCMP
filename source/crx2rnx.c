@@ -191,7 +191,7 @@ int main(int argc, char *argv[]){
        /* (at the current epoch). -1 is set for the new satellites   */
 
     char str_clock[MAX_CLK_SIZE];                           // receiver clock offset (diff num)
-    char picosec[PICOSEC_SIZE], str_picosec[PICOSEC_SIZE];  // pico-second part of the epoch (diff text)
+    char picosec[PICOSEC_SIZE] = "", str_picosec[PICOSEC_SIZE] = "";  // pico-second part of the epoch (diff text)
     bool have_clock, have_picosec;
 
     fileopen(argc,argv);
